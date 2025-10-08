@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Threads Auto Following",
+  "version": "1.0.0",
+  "description": "Automatically redirects threads.com to threads.com/following",
+  "permissions": [
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://www.threads.com/*",
+    "https://threads.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://threads.com/*", "https://www.threads.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
